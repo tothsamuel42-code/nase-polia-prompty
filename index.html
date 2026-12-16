@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naše polia – generátor promptov</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; background: linear-gradient(180deg,#1a2e1a,#0f1f0f); color:#f2f5ec; min-height:100vh; padding:20px 16px 40px; }
+  .wrap { max-width:560px; margin:0 auto; }
+  h1 { font-size:28px; text-align:center; margin:10px 0 4px; }
+  .sub { text-align:center; color:#b9c9a8; margin-bottom:22px; font-size:15px; }
+  .group { margin-bottom:18px; }
+  .group h2 { font-size:15px; text-transform:uppercase; letter-spacing:.06em; color:#9fc46a; margin-bottom:8px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .chip { border:2px solid #3a5a2e; background:#22391c; color:#eef4e2; padding:9px 14px; border-radius:999px; font-size:15px; cursor:pointer; }
+  .chip.sel { background:#7cb342; border-color:#7cb342; color:#10240a; font-weight:700; }
+  .btns { display:flex; gap:10px; margin:22px 0 14px; }
+  button.big { flex:1; padding:15px; font-size:17px; font-weight:700; border:none; border-radius:14px; cursor:pointer; }
+  #gen { background:#ffb300; color:#2a1c00; }
+  #rand { background:#33512a; color:#eef4e2; }
+  #out { background:#0a160a; border:1px solid #33512a; border-radius:14px; padding:16px; font-size:14.5px; line-height:1.55; white-space:pre-wrap; word-break:break-word; min-height:120px; }
+  #copy { width:100%; margin-top:12px; padding:15px; font-size:17px; font-weight:700; border:none; border-radius:14px; background:#7cb342; color:#10240a; cursor:pointer; }
+  footer { text-align:center; color:#8aa578; font-size:13px; margin-top:26px; }
+  footer a { color:#b9d98a; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🚜 Naše polia</h1>
+  <p class="sub">Generátor promptov na videá</p>
+  <div id="groups"></div>
+  <div class="btns">
+    <button class="big" id="gen">Vygeneruj prompt</button>
+    <button class="big" id="rand">🎲 Náhodne</button>
+  </div>
+  <div id="out">Vyber stroj, počasie a zvieratá a klikni na „Vygeneruj prompt“.</div>
+  <button id="copy">📋 Kopírovať prompt</button>
+  <footer>Séria Naše polia · <a href="https://www.youtube.com/@_samo_som_samo">YouTube @_samo_som_samo</a> · <a href="https://www.instagram.com/nasepolia">Instagram @nasepolia</a></footer>
+</div>
+<script>
+const DATA = [
+ { key:"machine", title:"Stroj", items:[
+   {sk:"Traktor", en:"a big modern tractor", line:"Traktor je pripravený na prácu."},
+   {sk:"CLAAS Lexion 670", en:"a CLAAS Lexion 670 combine harvester", line:"Na farmu pribudol nový stroj."},
+   {sk:"Case IH Magnum 400", en:"a red Case IH Magnum 400 tractor", line:"Na farmu pribudol nový traktor."},
+   {sk:"John Deere 8R", en:"a green John Deere 8R tractor", line:"Zelená sila dorazila na pole."},
+   {sk:"Starý červený traktor", en:"an old red vintage tractor", line:"Starý traktor ešte stále slúži."},
+   {sk:"Kombajn", en:"a huge combine harvester", line:"Kombajn začína svoju prácu."}
+ ]},
+ { key:"weather", title:"Počasie a čas", items:[
+   {sk:"Západ slnka", en:"at golden sunset, warm orange light", line:"Deň na poli sa pomaly končí."},
+   {sk:"Ráno o piatej", en:"at dawn, soft morning mist over the field", line:"Je päť hodín ráno na farme."},
+   {sk:"Sneh", en:"in fresh snow, white field, gentle snowfall", line:"Cez noc napadlo veľa snehu."},
+   {sk:"Dážď prichádza", en:"under dark storm clouds, rain approaching in the distance", line:"Pred dažďom musí byť hotovo."},
+   {sk:"Noc a mesiac", en:"at night under a bright full moon, headlights on", line:"Polia pod mesiacom ticho spia."},
+   {sk:"Slnečný deň", en:"on a bright sunny day, blue sky with white clouds", line:"Na farme je dnes krásny deň."}
+ ]},
+ { key:"animals", title:"Zvieratá", items:[
+   {sk:"Bez zvierat", en:"", line:"Naše polia sú v dobrých rukách."},
+   {sk:"Kravy", en:"cows waiting by the fence", line:"Kravy už čakajú na večeru."},
+   {sk:"Ovečky", en:"fluffy sheep running towards the tractor", line:"Ovečky sa tešia na seno."},
+   {sk:"Prasiatka", en:"happy little piglets following the tractor", line:"Prasiatka sa tešia na raňajky."},
+   {sk:"Kone", en:"horses galloping across the meadow", line:"Kone bežia za traktorom."},
+   {sk:"Teliatko", en:"a small calf standing in the field", line:"Malé teliatko čaká na pomoc."}
+ ]},
+ { key:"action", title:"Čo robí", items:[
+   {sk:"Vezie seno", en:"carrying a big round hay bale", line:"Seno musí prísť včas."},
+   {sk:"Orie pole", en:"plowing the field in straight lines", line:"Orba pokračuje rad za radom."},
+   {sk:"Seje", en:"sowing seeds across the field", line:"Sejeme, aby bolo čo žať."},
+   {sk:"Zbiera úrodu", en:"harvesting golden wheat", line:"Úroda je konečne doma."},
+   {sk:"Odhŕňa sneh", en:"clearing snow with a front plow", line:"Cesta na farmu bude voľná."},
+   {sk:"Vezie jablká", en:"carrying a wooden crate full of red apples", line:"Jablká sú už na ceste."}
+ ]}
+];
+const sel = {};
+const groupsEl = document.getElementById("groups");
+DATA.forEach(g => {
+  sel[g.key] = 0;
+  const div = document.createElement("div"); div.className = "group";
+  div.innerHTML = "<h2>" + g.title + "</h2>";
+  const chips = document.createElement("div"); chips.className = "chips";
+  g.items.forEach((it, i) => {
+    const b = document.createElement("button");
+    b.className = "chip" + (i === 0 ? " sel" : ""); b.textContent = it.sk;
+    b.onclick = () => { sel[g.key] = i; chips.querySelectorAll(".chip").forEach(c => c.classList.remove("sel")); b.classList.add("sel"); };
+    chips.appendChild(b);
+  });
+  div.appendChild(chips); groupsEl.appendChild(div);
+});
+function pick(key){ return DATA.find(g => g.key === key).items[sel[key]]; }
+function generate(){
+  const m = pick("machine"), w = pick("weather"), a = pick("animals"), act = pick("action");
+  const animalsPart = a.en ? ", with " + a.en : "";
+  const prompt =
+`Vertical 9:16 video, 10 seconds, cinematic realistic style. ${m.en.charAt(0).toUpperCase()+m.en.slice(1)} ${act.en} on a Slovak farm field ${w.en}${animalsPart}. Slow smooth camera movement, detailed, photorealistic, peaceful farm atmosphere.
+
+Slovak voiceover, calm male voice, three short sentences:
+"${m.line} ${act.line} ${a.line}"
+Slovak subtitles at the bottom matching the voiceover.`;
+  document.getElementById("out").textContent = prompt;
+}
+document.getElementById("gen").onclick = generate;
+document.getElementById("rand").onclick = () => {
+  DATA.forEach(g => { sel[g.key] = Math.floor(Math.random() * g.items.length); });
+  document.querySelectorAll(".group").forEach((div, gi) => {
+    div.querySelectorAll(".chip").forEach((c, ci) => c.classList.toggle("sel", ci === sel[DATA[gi].key]));
+  });
+  generate();
+};
+document.getElementById("copy").onclick = async (e) => {
+  const text = document.getElementById("out").textContent;
+  try { await navigator.clipboard.writeText(text); e.target.textContent = "✅ Skopírované!"; }
+  catch { e.target.textContent = "Skopíruj ručne dlhým stlačením"; }
+  setTimeout(() => e.target.textContent = "📋 Kopírovať prompt", 2000);
+};
+generate();
+</script>
+</body>
+</html>
