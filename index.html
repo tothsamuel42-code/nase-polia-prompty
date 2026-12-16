@@ -43,34 +43,98 @@ const DATA = [
  { key:"machine", title:"Stroj", items:[
    {sk:"Traktor", en:"a big modern tractor", line:"Traktor je pripravený na prácu."},
    {sk:"CLAAS Lexion 670", en:"a CLAAS Lexion 670 combine harvester", line:"Na farmu pribudol nový stroj."},
+   {sk:"CLAAS Xerion", en:"a huge CLAAS Xerion tractor with equal wheels", line:"Obor dorazil na naše pole."},
    {sk:"Case IH Magnum 400", en:"a red Case IH Magnum 400 tractor", line:"Na farmu pribudol nový traktor."},
+   {sk:"Case IH Quadtrac", en:"a Case IH Quadtrac tractor on four tracks", line:"Pásy si poradia s každým poľom."},
    {sk:"John Deere 8R", en:"a green John Deere 8R tractor", line:"Zelená sila dorazila na pole."},
+   {sk:"John Deere 6R", en:"a green John Deere 6R tractor", line:"Nový John Deere je doma."},
+   {sk:"Fendt 1050", en:"a green Fendt 1050 Vario tractor", line:"Fendt má silu na všetko."},
+   {sk:"New Holland T7", en:"a blue New Holland T7 tractor", line:"Modrý traktor začína pracovať."},
+   {sk:"Massey Ferguson", en:"a red Massey Ferguson tractor", line:"Massey Ferguson nesklame."},
+   {sk:"Zetor", en:"a classic red Zetor tractor", line:"Zetor je legenda našich polí."},
    {sk:"Starý červený traktor", en:"an old red vintage tractor", line:"Starý traktor ešte stále slúži."},
-   {sk:"Kombajn", en:"a huge combine harvester", line:"Kombajn začína svoju prácu."}
+   {sk:"Kombajn", en:"a huge combine harvester", line:"Kombajn začína svoju prácu."},
+   {sk:"Rezačka", en:"a forage harvester blowing chopped corn into a trailer", line:"Rezačka pracuje naplno."},
+   {sk:"Nakladač", en:"a yellow telehandler lifting a big bale", line:"Nakladač zdvihne čokoľvek."},
+   {sk:"Kosačka", en:"a tractor with a wide mower cutting grass", line:"Kosenie sa môže začať."},
+   {sk:"Lis na balíky", en:"a tractor with a round baler making hay bales", line:"Balíky pribúdajú jeden za druhým."},
+   {sk:"Postrekovač", en:"a self-propelled sprayer with wide booms", line:"Postrekovač chráni úrodu."}
  ]},
  { key:"weather", title:"Počasie a čas", items:[
    {sk:"Západ slnka", en:"at golden sunset, warm orange light", line:"Deň na poli sa pomaly končí."},
    {sk:"Ráno o piatej", en:"at dawn, soft morning mist over the field", line:"Je päť hodín ráno na farme."},
    {sk:"Sneh", en:"in fresh snow, white field, gentle snowfall", line:"Cez noc napadlo veľa snehu."},
+   {sk:"Mráz", en:"on a frosty morning, sparkling frozen field", line:"Mráz pokryl celé pole."},
    {sk:"Dážď prichádza", en:"under dark storm clouds, rain approaching in the distance", line:"Pred dažďom musí byť hotovo."},
+   {sk:"Po daždi", en:"after rain, wet soil and puddles reflecting the sky", line:"Po daždi vonia celá zem."},
    {sk:"Noc a mesiac", en:"at night under a bright full moon, headlights on", line:"Polia pod mesiacom ticho spia."},
-   {sk:"Slnečný deň", en:"on a bright sunny day, blue sky with white clouds", line:"Na farme je dnes krásny deň."}
+   {sk:"Slnečný deň", en:"on a bright sunny day, blue sky with white clouds", line:"Na farme je dnes krásny deň."},
+   {sk:"Horúce leto", en:"on a hot summer day, heat shimmer over the field", line:"Leto je v plnej sile."},
+   {sk:"Jeseň", en:"in autumn, golden leaves and soft fog", line:"Jeseň farbí naše polia."},
+   {sk:"Jar", en:"in spring, fresh green sprouts and blooming trees", line:"Jar prebudila celú farmu."},
+   {sk:"Vianoce", en:"in snowy Christmas atmosphere with warm lights on the barn", line:"Vianoce prichádzajú na farmu."}
  ]},
  { key:"animals", title:"Zvieratá", items:[
    {sk:"Bez zvierat", en:"", line:"Naše polia sú v dobrých rukách."},
    {sk:"Kravy", en:"cows waiting by the fence", line:"Kravy už čakajú na večeru."},
+   {sk:"Teliatko", en:"a small calf standing in the field", line:"Malé teliatko čaká na pomoc."},
    {sk:"Ovečky", en:"fluffy sheep running towards the tractor", line:"Ovečky sa tešia na seno."},
+   {sk:"Jahniatka", en:"tiny lambs jumping around their mother", line:"Jahniatka skáču od radosti."},
    {sk:"Prasiatka", en:"happy little piglets following the tractor", line:"Prasiatka sa tešia na raňajky."},
    {sk:"Kone", en:"horses galloping across the meadow", line:"Kone bežia za traktorom."},
-   {sk:"Teliatko", en:"a small calf standing in the field", line:"Malé teliatko čaká na pomoc."}
+   {sk:"Žriebä", en:"a young foal running beside its mother", line:"Žriebä drží krok s mamou."},
+   {sk:"Kozy", en:"playful goats climbing on hay bales", line:"Kozy vymýšľajú neplechu."},
+   {sk:"Sliepky", en:"hens pecking around the farmyard", line:"Sliepky už hľadajú zrno."},
+   {sk:"Káčatká", en:"ducklings following their mother to a pond", line:"Káčatká idú za mamou."},
+   {sk:"Pes", en:"a farm dog running happily beside the tractor", line:"Náš pes nikdy nechýba."},
+   {sk:"Mačka", en:"a cat sitting on a hay bale watching everything", line:"Mačka má všetko pod kontrolou."},
+   {sk:"Všetky zvieratá", en:"cows, sheep, piglets, horses and hens all together", line:"Celá farma je pohromade."}
  ]},
  { key:"action", title:"Čo robí", items:[
    {sk:"Vezie seno", en:"carrying a big round hay bale", line:"Seno musí prísť včas."},
    {sk:"Orie pole", en:"plowing the field in straight lines", line:"Orba pokračuje rad za radom."},
    {sk:"Seje", en:"sowing seeds across the field", line:"Sejeme, aby bolo čo žať."},
-   {sk:"Zbiera úrodu", en:"harvesting golden wheat", line:"Úroda je konečne doma."},
+   {sk:"Zbiera pšenicu", en:"harvesting golden wheat", line:"Úroda je konečne doma."},
+   {sk:"Zbiera kukuricu", en:"harvesting tall corn row by row", line:"Kukurica ešte čaká na poli."},
+   {sk:"Zbiera zemiaky", en:"harvesting potatoes from dark soil", line:"Zemiaky sú vonku zo zeme."},
    {sk:"Odhŕňa sneh", en:"clearing snow with a front plow", line:"Cesta na farmu bude voľná."},
-   {sk:"Vezie jablká", en:"carrying a wooden crate full of red apples", line:"Jablká sú už na ceste."}
+   {sk:"Vezie jablká", en:"carrying a wooden crate full of red apples", line:"Jablká sú už na ceste."},
+   {sk:"Vezie zvieratá", en:"pulling a trailer full of farm animals", line:"Zvieratká idú na výlet."},
+   {sk:"Kŕmi zvieratá", en:"bringing food to hungry animals", line:"Večera je na ceste."},
+   {sk:"Kosí lúku", en:"mowing a green meadow", line:"Čerstvá tráva vonia všade."},
+   {sk:"Balíkuje seno", en:"making round hay bales on the meadow", line:"Balíky budú na zimu."},
+   {sk:"Hnojí pole", en:"spreading manure on the field", line:"Zem dostane, čo potrebuje."},
+   {sk:"Zavlažuje", en:"watering crops with a big irrigation system", line:"Voda dáva život úrode."},
+   {sk:"Vezie drevo", en:"carrying logs from the forest", line:"Drevo na zimu je doma."},
+   {sk:"Opravuje plot", en:"next to a farmer repairing a wooden fence", line:"Plot bude ako nový."},
+   {sk:"Svieti v tme", en:"driving with bright headlights through the dark", line:"Traktor ešte svieti."},
+   {sk:"Parkuje v stodole", en:"parking inside a cozy wooden barn", line:"Deň práce sa skončil."}
+ ]},
+ { key:"place", title:"Pozemok a miesto", items:[
+   {sk:"Veľké pole", en:"on a huge open field stretching to the horizon", line:"Pole nemá konca."},
+   {sk:"Lúka", en:"on a green meadow full of flowers", line:"Lúka kvitne všetkými farbami."},
+   {sk:"Pri stodole", en:"in front of a big red wooden barn", line:"Stodola je srdce farmy."},
+   {sk:"Pri rieke", en:"beside a calm river with willow trees", line:"Pri rieke je vždy pokoj."},
+   {sk:"Na kopci", en:"on a hill overlooking the whole village", line:"Odtiaľto vidno celé okolie."},
+   {sk:"V lese", en:"on a forest path between tall pine trees", line:"Les ticho šumí okolo."},
+   {sk:"V sade", en:"in an apple orchard with ripe red apples", line:"Sad je plný ovocia."},
+   {sk:"Na dvore farmy", en:"in a cozy farmyard with a farmhouse", line:"Dvor farmy žije od rána."},
+   {sk:"Nový pozemok", en:"on a brand new piece of land just bought for the farm", line:"Kúpili sme nový pozemok."},
+   {sk:"Pri jazere", en:"beside a quiet lake reflecting the sky", line:"Jazero zrkadlí oblohu."}
+ ]},
+ { key:"event", title:"Udalosť", items:[
+   {sk:"Bežný deň", en:"", line:"Takto vyzerá život na farme."},
+   {sk:"Nový stroj dorazil", en:"arriving on a delivery truck, farmer celebrating", line:"Nový stroj je konečne doma."},
+   {sk:"Kupujeme pozemok", en:"farmer shaking hands after buying new land", line:"Pozemok je náš."},
+   {sk:"Predávame úrodu", en:"loading sacks of grain for a buyer at the market", line:"Úroda našla kupca."},
+   {sk:"Predávame traktor", en:"an old tractor being sold to a new owner", line:"Starý traktor ide k novému majiteľovi."},
+   {sk:"Kupujeme zvieratá", en:"new animals arriving at the farm in a trailer", line:"Na farme pribudli noví obyvatelia."},
+   {sk:"Narodilo sa mláďa", en:"a newborn baby animal with its mother", line:"Na farme sa narodilo mláďa."},
+   {sk:"Dožinky", en:"harvest festival celebration with people dancing", line:"Dožinky sú oslava úrody."},
+   {sk:"Oprava stroja", en:"mechanic repairing the machine in a workshop", line:"Oprava sa podarila."},
+   {sk:"Súťaž traktorov", en:"tractor pulling competition with a cheering crowd", line:"Náš traktor vyhral."},
+   {sk:"Vianočný stromček", en:"bringing a decorated Christmas tree to the farm", line:"Stromček je na farme."},
+   {sk:"Narodeniny farmy", en:"farm birthday celebration with balloons and cake", line:"Naša farma oslavuje."}
  ]}
 ];
 const sel = {};
@@ -90,13 +154,13 @@ DATA.forEach(g => {
 });
 function pick(key){ return DATA.find(g => g.key === key).items[sel[key]]; }
 function generate(){
-  const m = pick("machine"), w = pick("weather"), a = pick("animals"), act = pick("action");
+  const m = pick("machine"), w = pick("weather"), a = pick("animals"), act = pick("action"), pl = pick("place"), ev = pick("event");
   const animalsPart = a.en ? ", with " + a.en : "";
   const prompt =
-`Vertical 9:16 video, 10 seconds, cinematic realistic style. ${m.en.charAt(0).toUpperCase()+m.en.slice(1)} ${act.en} on a Slovak farm field ${w.en}${animalsPart}. Slow smooth camera movement, detailed, photorealistic, peaceful farm atmosphere.
+`Vertical 9:16 video, 10 seconds, cinematic realistic style. ${m.en.charAt(0).toUpperCase()+m.en.slice(1)} ${act.en} ${pl.en} ${w.en}${animalsPart}${ev.en ? ", " + ev.en : ""}. Slow smooth camera movement, detailed, photorealistic, peaceful farm atmosphere.
 
 Slovak voiceover, calm male voice, three short sentences:
-"${m.line} ${act.line} ${a.line}"
+"${m.line} ${act.line} ${ev.line}"
 Slovak subtitles at the bottom matching the voiceover.`;
   document.getElementById("out").textContent = prompt;
 }
